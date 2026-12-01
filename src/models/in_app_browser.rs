@@ -46,6 +46,9 @@ pub enum InAppBrowser {
     #[serde(rename = "IN_APP_BROWSER_OTHER")]
     InAppBrowserOther,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for InAppBrowser {
@@ -66,6 +69,7 @@ impl std::fmt::Display for InAppBrowser {
             Self::InAppBrowserLine => write!(f, "IN_APP_BROWSER_LINE"),
             Self::InAppBrowserGoogleApp => write!(f, "IN_APP_BROWSER_GOOGLE_APP"),
             Self::InAppBrowserOther => write!(f, "IN_APP_BROWSER_OTHER"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

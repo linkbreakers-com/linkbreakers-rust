@@ -32,6 +32,9 @@ pub enum SocketErrorCode {
     #[serde(rename = "SOCKET_ERROR_CODE_FORBIDDEN")]
     SocketErrorCodeForbidden,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for SocketErrorCode {
@@ -45,6 +48,7 @@ impl std::fmt::Display for SocketErrorCode {
             Self::SocketErrorCodeInvalidContext => write!(f, "SOCKET_ERROR_CODE_INVALID_CONTEXT"),
             Self::SocketErrorCodeInternalError => write!(f, "SOCKET_ERROR_CODE_INTERNAL_ERROR"),
             Self::SocketErrorCodeForbidden => write!(f, "SOCKET_ERROR_CODE_FORBIDDEN"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

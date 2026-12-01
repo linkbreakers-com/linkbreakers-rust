@@ -22,6 +22,9 @@ pub enum WorkflowStepNodeType {
     #[serde(rename = "NODE_TYPE_ATOMIC")]
     NodeTypeAtomic,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for WorkflowStepNodeType {
@@ -30,6 +33,7 @@ impl std::fmt::Display for WorkflowStepNodeType {
             Self::NodeTypeUnspecified => write!(f, "NODE_TYPE_UNSPECIFIED"),
             Self::NodeTypeComposite => write!(f, "NODE_TYPE_COMPOSITE"),
             Self::NodeTypeAtomic => write!(f, "NODE_TYPE_ATOMIC"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

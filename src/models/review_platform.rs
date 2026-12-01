@@ -24,6 +24,9 @@ pub enum ReviewPlatform {
     #[serde(rename = "REVIEW_PLATFORM_TRUSTPILOT")]
     ReviewPlatformTrustpilot,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for ReviewPlatform {
@@ -33,6 +36,7 @@ impl std::fmt::Display for ReviewPlatform {
             Self::ReviewPlatformG2 => write!(f, "REVIEW_PLATFORM_G2"),
             Self::ReviewPlatformCapterra => write!(f, "REVIEW_PLATFORM_CAPTERRA"),
             Self::ReviewPlatformTrustpilot => write!(f, "REVIEW_PLATFORM_TRUSTPILOT"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

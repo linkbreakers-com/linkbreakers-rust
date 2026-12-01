@@ -28,6 +28,9 @@ pub enum RetargetingPixel {
     #[serde(rename = "RETARGETING_PIXEL_GTM")]
     RetargetingPixelGtm,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for RetargetingPixel {
@@ -39,6 +42,7 @@ impl std::fmt::Display for RetargetingPixel {
             Self::RetargetingPixelTiktok => write!(f, "RETARGETING_PIXEL_TIKTOK"),
             Self::RetargetingPixelLinkedin => write!(f, "RETARGETING_PIXEL_LINKEDIN"),
             Self::RetargetingPixelGtm => write!(f, "RETARGETING_PIXEL_GTM"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

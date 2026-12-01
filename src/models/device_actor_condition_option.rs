@@ -51,6 +51,9 @@ pub enum Value {
     DeviceActorConditionValueUnknown,
     #[serde(rename = "DEVICE_ACTOR_CONDITION_VALUE_AUTOMATED")]
     DeviceActorConditionValueAutomated,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for Value {

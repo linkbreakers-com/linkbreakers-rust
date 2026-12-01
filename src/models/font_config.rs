@@ -60,6 +60,9 @@ pub enum Family {
     PageThemeFontFamilyTimesNewRoman,
     #[serde(rename = "PAGE_THEME_FONT_FAMILY_COURIER_NEW")]
     PageThemeFontFamilyCourierNew,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for Family {

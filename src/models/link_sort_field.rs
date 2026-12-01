@@ -28,6 +28,9 @@ pub enum LinkSortField {
     #[serde(rename = "LINK_SORT_FIELD_EVENT_COUNT")]
     LinkSortFieldEventCount,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for LinkSortField {
@@ -39,6 +42,7 @@ impl std::fmt::Display for LinkSortField {
             Self::LinkSortFieldShortlink => write!(f, "LINK_SORT_FIELD_SHORTLINK"),
             Self::LinkSortFieldName => write!(f, "LINK_SORT_FIELD_NAME"),
             Self::LinkSortFieldEventCount => write!(f, "LINK_SORT_FIELD_EVENT_COUNT"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

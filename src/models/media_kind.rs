@@ -24,6 +24,9 @@ pub enum MediaKind {
     #[serde(rename = "KIND_VIDEO")]
     KindVideo,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for MediaKind {
@@ -33,6 +36,7 @@ impl std::fmt::Display for MediaKind {
             Self::KindImage => write!(f, "KIND_IMAGE"),
             Self::KindDocument => write!(f, "KIND_DOCUMENT"),
             Self::KindVideo => write!(f, "KIND_VIDEO"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

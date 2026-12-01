@@ -49,6 +49,9 @@ pub enum Value {
     DeviceTypeConditionValueTablet,
     #[serde(rename = "DEVICE_TYPE_CONDITION_VALUE_UNKNOWN")]
     DeviceTypeConditionValueUnknown,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for Value {

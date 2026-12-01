@@ -47,6 +47,9 @@ pub enum Plan {
     PricingPlanIdPro,
     #[serde(rename = "PRICING_PLAN_ID_ENTERPRISE")]
     PricingPlanIdEnterprise,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for Plan {

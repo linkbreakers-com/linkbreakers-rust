@@ -24,6 +24,9 @@ pub enum DigestFrequency {
     #[serde(rename = "DIGEST_FREQUENCY_MONTHLY")]
     DigestFrequencyMonthly,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for DigestFrequency {
@@ -33,6 +36,7 @@ impl std::fmt::Display for DigestFrequency {
             Self::DigestFrequencyNone => write!(f, "DIGEST_FREQUENCY_NONE"),
             Self::DigestFrequencyWeekly => write!(f, "DIGEST_FREQUENCY_WEEKLY"),
             Self::DigestFrequencyMonthly => write!(f, "DIGEST_FREQUENCY_MONTHLY"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

@@ -22,6 +22,9 @@ pub enum WorkspaceTokenKeyType {
     #[serde(rename = "WORKSPACE_TOKEN_KEY_TYPE_PUBLISHABLE")]
     WorkspaceTokenKeyTypePublishable,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for WorkspaceTokenKeyType {
@@ -30,6 +33,7 @@ impl std::fmt::Display for WorkspaceTokenKeyType {
             Self::WorkspaceTokenKeyTypeUnspecified => write!(f, "WORKSPACE_TOKEN_KEY_TYPE_UNSPECIFIED"),
             Self::WorkspaceTokenKeyTypeSecret => write!(f, "WORKSPACE_TOKEN_KEY_TYPE_SECRET"),
             Self::WorkspaceTokenKeyTypePublishable => write!(f, "WORKSPACE_TOKEN_KEY_TYPE_PUBLISHABLE"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

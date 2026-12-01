@@ -24,6 +24,9 @@ pub enum AgentClaimStatus {
     #[serde(rename = "AGENT_CLAIM_STATUS_EXPIRED")]
     AgentClaimStatusExpired,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for AgentClaimStatus {
@@ -33,6 +36,7 @@ impl std::fmt::Display for AgentClaimStatus {
             Self::AgentClaimStatusPending => write!(f, "AGENT_CLAIM_STATUS_PENDING"),
             Self::AgentClaimStatusClaimed => write!(f, "AGENT_CLAIM_STATUS_CLAIMED"),
             Self::AgentClaimStatusExpired => write!(f, "AGENT_CLAIM_STATUS_EXPIRED"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

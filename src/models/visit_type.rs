@@ -22,6 +22,9 @@ pub enum VisitType {
     #[serde(rename = "VISIT_TYPE_RETURNING")]
     VisitTypeReturning,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for VisitType {
@@ -30,6 +33,7 @@ impl std::fmt::Display for VisitType {
             Self::VisitTypeUnspecified => write!(f, "VISIT_TYPE_UNSPECIFIED"),
             Self::VisitTypeFirst => write!(f, "VISIT_TYPE_FIRST"),
             Self::VisitTypeReturning => write!(f, "VISIT_TYPE_RETURNING"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

@@ -78,6 +78,9 @@ pub enum LinkIntegrationKind {
     #[serde(rename = "LINK_INTEGRATION_KIND_ZOHO_CRM")]
     LinkIntegrationKindZohoCrm,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for LinkIntegrationKind {
@@ -114,6 +117,7 @@ impl std::fmt::Display for LinkIntegrationKind {
             Self::LinkIntegrationKindHubspot => write!(f, "LINK_INTEGRATION_KIND_HUBSPOT"),
             Self::LinkIntegrationKindSalesforce => write!(f, "LINK_INTEGRATION_KIND_SALESFORCE"),
             Self::LinkIntegrationKindZohoCrm => write!(f, "LINK_INTEGRATION_KIND_ZOHO_CRM"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

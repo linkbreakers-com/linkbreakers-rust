@@ -23,6 +23,9 @@ pub enum ThemeColorThemeColorType {
     #[serde(rename = "THEME_COLOR_TYPE_RADIAL")]
     ThemeColorTypeRadial,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for ThemeColorThemeColorType {
@@ -32,6 +35,7 @@ impl std::fmt::Display for ThemeColorThemeColorType {
             Self::ThemeColorTypeSolid => write!(f, "THEME_COLOR_TYPE_SOLID"),
             Self::ThemeColorTypeLinear => write!(f, "THEME_COLOR_TYPE_LINEAR"),
             Self::ThemeColorTypeRadial => write!(f, "THEME_COLOR_TYPE_RADIAL"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

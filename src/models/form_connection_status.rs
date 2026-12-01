@@ -24,6 +24,9 @@ pub enum FormConnectionStatus {
     #[serde(rename = "FORM_CONNECTION_STATUS_ACCESS_REVOKED")]
     FormConnectionStatusAccessRevoked,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for FormConnectionStatus {
@@ -33,6 +36,7 @@ impl std::fmt::Display for FormConnectionStatus {
             Self::FormConnectionStatusActive => write!(f, "FORM_CONNECTION_STATUS_ACTIVE"),
             Self::FormConnectionStatusPaused => write!(f, "FORM_CONNECTION_STATUS_PAUSED"),
             Self::FormConnectionStatusAccessRevoked => write!(f, "FORM_CONNECTION_STATUS_ACCESS_REVOKED"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

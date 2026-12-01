@@ -22,6 +22,9 @@ pub enum PageThemeTextAlign {
     #[serde(rename = "PAGE_THEME_TEXT_ALIGN_LEFT")]
     PageThemeTextAlignLeft,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for PageThemeTextAlign {
@@ -30,6 +33,7 @@ impl std::fmt::Display for PageThemeTextAlign {
             Self::PageThemeTextAlignUnspecified => write!(f, "PAGE_THEME_TEXT_ALIGN_UNSPECIFIED"),
             Self::PageThemeTextAlignCenter => write!(f, "PAGE_THEME_TEXT_ALIGN_CENTER"),
             Self::PageThemeTextAlignLeft => write!(f, "PAGE_THEME_TEXT_ALIGN_LEFT"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

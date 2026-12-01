@@ -42,6 +42,9 @@ pub enum SocketMessageType {
     #[serde(rename = "SOCKET_MESSAGE_TYPE_EVENT")]
     SocketMessageTypeEvent,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for SocketMessageType {
@@ -60,6 +63,7 @@ impl std::fmt::Display for SocketMessageType {
             Self::SocketMessageTypeSubscribeDenied => write!(f, "SOCKET_MESSAGE_TYPE_SUBSCRIBE_DENIED"),
             Self::SocketMessageTypePong => write!(f, "SOCKET_MESSAGE_TYPE_PONG"),
             Self::SocketMessageTypeEvent => write!(f, "SOCKET_MESSAGE_TYPE_EVENT"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

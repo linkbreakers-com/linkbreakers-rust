@@ -20,6 +20,9 @@ pub enum RedirectTraceDataFallbackReason {
     #[serde(rename = "FALLBACK_REASON_MEDIA_MISSING")]
     FallbackReasonMediaMissing,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for RedirectTraceDataFallbackReason {
@@ -27,6 +30,7 @@ impl std::fmt::Display for RedirectTraceDataFallbackReason {
         match self {
             Self::FallbackReasonUnspecified => write!(f, "FALLBACK_REASON_UNSPECIFIED"),
             Self::FallbackReasonMediaMissing => write!(f, "FALLBACK_REASON_MEDIA_MISSING"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

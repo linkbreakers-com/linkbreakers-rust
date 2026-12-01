@@ -26,6 +26,9 @@ pub enum CustomDomainSetupHint {
     #[serde(rename = "CUSTOM_DOMAIN_SETUP_HINT_GOOGLE_DOMAINS_MOVED")]
     CustomDomainSetupHintGoogleDomainsMoved,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for CustomDomainSetupHint {
@@ -36,6 +39,7 @@ impl std::fmt::Display for CustomDomainSetupHint {
             Self::CustomDomainSetupHintApexDomain => write!(f, "CUSTOM_DOMAIN_SETUP_HINT_APEX_DOMAIN"),
             Self::CustomDomainSetupHintNameserversNotFound => write!(f, "CUSTOM_DOMAIN_SETUP_HINT_NAMESERVERS_NOT_FOUND"),
             Self::CustomDomainSetupHintGoogleDomainsMoved => write!(f, "CUSTOM_DOMAIN_SETUP_HINT_GOOGLE_DOMAINS_MOVED"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

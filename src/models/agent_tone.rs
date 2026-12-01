@@ -28,6 +28,9 @@ pub enum AgentTone {
     #[serde(rename = "AGENT_TONE_ENTHUSIASTIC")]
     AgentToneEnthusiastic,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for AgentTone {
@@ -39,6 +42,7 @@ impl std::fmt::Display for AgentTone {
             Self::AgentTonePlayful => write!(f, "AGENT_TONE_PLAYFUL"),
             Self::AgentToneConcise => write!(f, "AGENT_TONE_CONCISE"),
             Self::AgentToneEnthusiastic => write!(f, "AGENT_TONE_ENTHUSIASTIC"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

@@ -30,6 +30,9 @@ pub enum SubscriptionType {
     #[serde(rename = "SUBSCRIPTION_TYPE_REVIEW_REWARD")]
     SubscriptionTypeReviewReward,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for SubscriptionType {
@@ -42,6 +45,7 @@ impl std::fmt::Display for SubscriptionType {
             Self::SubscriptionTypeEnterprisePlan => write!(f, "SUBSCRIPTION_TYPE_ENTERPRISE_PLAN"),
             Self::SubscriptionTypeLightPlan => write!(f, "SUBSCRIPTION_TYPE_LIGHT_PLAN"),
             Self::SubscriptionTypeReviewReward => write!(f, "SUBSCRIPTION_TYPE_REVIEW_REWARD"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

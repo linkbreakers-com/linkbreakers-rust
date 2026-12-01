@@ -22,6 +22,9 @@ pub enum PageThemeTemplateScope {
     #[serde(rename = "PAGE_THEME_TEMPLATE_SCOPE_AVAILABLE")]
     PageThemeTemplateScopeAvailable,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for PageThemeTemplateScope {
@@ -30,6 +33,7 @@ impl std::fmt::Display for PageThemeTemplateScope {
             Self::PageThemeTemplateScopeUnspecified => write!(f, "PAGE_THEME_TEMPLATE_SCOPE_UNSPECIFIED"),
             Self::PageThemeTemplateScopeWorkspace => write!(f, "PAGE_THEME_TEMPLATE_SCOPE_WORKSPACE"),
             Self::PageThemeTemplateScopeAvailable => write!(f, "PAGE_THEME_TEMPLATE_SCOPE_AVAILABLE"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

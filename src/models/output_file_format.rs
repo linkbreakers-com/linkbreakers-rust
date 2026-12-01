@@ -26,6 +26,9 @@ pub enum OutputFileFormat {
     #[serde(rename = "OUTPUT_FILE_FORMAT_WEBP")]
     OutputFileFormatWebp,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for OutputFileFormat {
@@ -36,6 +39,7 @@ impl std::fmt::Display for OutputFileFormat {
             Self::OutputFileFormatPng => write!(f, "OUTPUT_FILE_FORMAT_PNG"),
             Self::OutputFileFormatJpeg => write!(f, "OUTPUT_FILE_FORMAT_JPEG"),
             Self::OutputFileFormatWebp => write!(f, "OUTPUT_FILE_FORMAT_WEBP"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

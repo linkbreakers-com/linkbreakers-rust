@@ -28,6 +28,9 @@ pub enum WorkflowStepCopyNoticeType {
     #[serde(rename = "WORKFLOW_STEP_COPY_NOTICE_TYPE_REVIEW_NEEDED")]
     WorkflowStepCopyNoticeTypeReviewNeeded,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for WorkflowStepCopyNoticeType {
@@ -39,6 +42,7 @@ impl std::fmt::Display for WorkflowStepCopyNoticeType {
             Self::WorkflowStepCopyNoticeTypeStepLeftOut => write!(f, "WORKFLOW_STEP_COPY_NOTICE_TYPE_STEP_LEFT_OUT"),
             Self::WorkflowStepCopyNoticeTypeMediaCopied => write!(f, "WORKFLOW_STEP_COPY_NOTICE_TYPE_MEDIA_COPIED"),
             Self::WorkflowStepCopyNoticeTypeReviewNeeded => write!(f, "WORKFLOW_STEP_COPY_NOTICE_TYPE_REVIEW_NEEDED"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

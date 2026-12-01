@@ -28,6 +28,9 @@ pub enum WebhookSource {
     #[serde(rename = "WEBHOOK_SOURCE_INTEGRATELY")]
     WebhookSourceIntegrately,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for WebhookSource {
@@ -39,6 +42,7 @@ impl std::fmt::Display for WebhookSource {
             Self::WebhookSourceZapier => write!(f, "WEBHOOK_SOURCE_ZAPIER"),
             Self::WebhookSourceN8N => write!(f, "WEBHOOK_SOURCE_N8N"),
             Self::WebhookSourceIntegrately => write!(f, "WEBHOOK_SOURCE_INTEGRATELY"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

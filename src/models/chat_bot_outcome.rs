@@ -28,6 +28,9 @@ pub enum ChatBotOutcome {
     #[serde(rename = "CHAT_BOT_OUTCOME_UNAVAILABLE")]
     ChatBotOutcomeUnavailable,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for ChatBotOutcome {
@@ -39,6 +42,7 @@ impl std::fmt::Display for ChatBotOutcome {
             Self::ChatBotOutcomeMaxExchanges => write!(f, "CHAT_BOT_OUTCOME_MAX_EXCHANGES"),
             Self::ChatBotOutcomeSkipped => write!(f, "CHAT_BOT_OUTCOME_SKIPPED"),
             Self::ChatBotOutcomeUnavailable => write!(f, "CHAT_BOT_OUTCOME_UNAVAILABLE"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

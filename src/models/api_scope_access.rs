@@ -22,6 +22,9 @@ pub enum ApiScopeAccess {
     #[serde(rename = "API_SCOPE_ACCESS_WRITE")]
     ApiScopeAccessWrite,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for ApiScopeAccess {
@@ -30,6 +33,7 @@ impl std::fmt::Display for ApiScopeAccess {
             Self::ApiScopeAccessUnspecified => write!(f, "API_SCOPE_ACCESS_UNSPECIFIED"),
             Self::ApiScopeAccessRead => write!(f, "API_SCOPE_ACCESS_READ"),
             Self::ApiScopeAccessWrite => write!(f, "API_SCOPE_ACCESS_WRITE"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

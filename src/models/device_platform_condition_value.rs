@@ -30,6 +30,9 @@ pub enum DevicePlatformConditionValue {
     #[serde(rename = "DEVICE_PLATFORM_CONDITION_VALUE_CHROMEOS")]
     DevicePlatformConditionValueChromeos,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for DevicePlatformConditionValue {
@@ -42,6 +45,7 @@ impl std::fmt::Display for DevicePlatformConditionValue {
             Self::DevicePlatformConditionValueMacos => write!(f, "DEVICE_PLATFORM_CONDITION_VALUE_MACOS"),
             Self::DevicePlatformConditionValueLinux => write!(f, "DEVICE_PLATFORM_CONDITION_VALUE_LINUX"),
             Self::DevicePlatformConditionValueChromeos => write!(f, "DEVICE_PLATFORM_CONDITION_VALUE_CHROMEOS"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

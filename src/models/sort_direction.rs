@@ -22,6 +22,9 @@ pub enum SortDirection {
     #[serde(rename = "SORT_DIRECTION_DESC")]
     SortDirectionDesc,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for SortDirection {
@@ -30,6 +33,7 @@ impl std::fmt::Display for SortDirection {
             Self::SortDirectionUnspecified => write!(f, "SORT_DIRECTION_UNSPECIFIED"),
             Self::SortDirectionAsc => write!(f, "SORT_DIRECTION_ASC"),
             Self::SortDirectionDesc => write!(f, "SORT_DIRECTION_DESC"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

@@ -32,6 +32,9 @@ pub enum CustomDomainStatus {
     #[serde(rename = "STATUS_EXPIRED")]
     StatusExpired,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for CustomDomainStatus {
@@ -45,6 +48,7 @@ impl std::fmt::Display for CustomDomainStatus {
             Self::StatusActive => write!(f, "STATUS_ACTIVE"),
             Self::StatusRenewalPending => write!(f, "STATUS_RENEWAL_PENDING"),
             Self::StatusExpired => write!(f, "STATUS_EXPIRED"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

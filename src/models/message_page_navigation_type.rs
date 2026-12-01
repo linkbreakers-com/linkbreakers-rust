@@ -22,6 +22,9 @@ pub enum MessagePageNavigationType {
     #[serde(rename = "MESSAGE_PAGE_NAVIGATION_TYPE_TIMER")]
     MessagePageNavigationTypeTimer,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for MessagePageNavigationType {
@@ -30,6 +33,7 @@ impl std::fmt::Display for MessagePageNavigationType {
             Self::MessagePageNavigationTypeUnspecified => write!(f, "MESSAGE_PAGE_NAVIGATION_TYPE_UNSPECIFIED"),
             Self::MessagePageNavigationTypeButton => write!(f, "MESSAGE_PAGE_NAVIGATION_TYPE_BUTTON"),
             Self::MessagePageNavigationTypeTimer => write!(f, "MESSAGE_PAGE_NAVIGATION_TYPE_TIMER"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

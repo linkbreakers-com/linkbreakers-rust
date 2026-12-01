@@ -37,6 +37,9 @@ pub enum DotsType {
     #[serde(rename = "DOTS_TYPE_OCTAGON")]
     DotsTypeOctagon,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for DotsType {
@@ -53,6 +56,7 @@ impl std::fmt::Display for DotsType {
             Self::DotsTypeClassyRounded => write!(f, "DOTS_TYPE_CLASSY_ROUNDED"),
             Self::DotsTypeHexagon => write!(f, "DOTS_TYPE_HEXAGON"),
             Self::DotsTypeOctagon => write!(f, "DOTS_TYPE_OCTAGON"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

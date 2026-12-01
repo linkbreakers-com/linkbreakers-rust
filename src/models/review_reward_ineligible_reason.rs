@@ -22,6 +22,9 @@ pub enum ReviewRewardIneligibleReason {
     #[serde(rename = "REVIEW_REWARD_INELIGIBLE_REASON_ALREADY_REWARDED")]
     ReviewRewardIneligibleReasonAlreadyRewarded,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for ReviewRewardIneligibleReason {
@@ -30,6 +33,7 @@ impl std::fmt::Display for ReviewRewardIneligibleReason {
             Self::ReviewRewardIneligibleReasonUnspecified => write!(f, "REVIEW_REWARD_INELIGIBLE_REASON_UNSPECIFIED"),
             Self::ReviewRewardIneligibleReasonPaidPlan => write!(f, "REVIEW_REWARD_INELIGIBLE_REASON_PAID_PLAN"),
             Self::ReviewRewardIneligibleReasonAlreadyRewarded => write!(f, "REVIEW_REWARD_INELIGIBLE_REASON_ALREADY_REWARDED"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

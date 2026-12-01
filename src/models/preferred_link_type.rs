@@ -26,6 +26,9 @@ pub enum PreferredLinkType {
     #[serde(rename = "PREFERRED_LINK_TYPE_OPEN_MEDIA")]
     PreferredLinkTypeOpenMedia,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for PreferredLinkType {
@@ -36,6 +39,7 @@ impl std::fmt::Display for PreferredLinkType {
             Self::PreferredLinkTypeSocialLinksPage => write!(f, "PREFERRED_LINK_TYPE_SOCIAL_LINKS_PAGE"),
             Self::PreferredLinkTypeMix => write!(f, "PREFERRED_LINK_TYPE_MIX"),
             Self::PreferredLinkTypeOpenMedia => write!(f, "PREFERRED_LINK_TYPE_OPEN_MEDIA"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

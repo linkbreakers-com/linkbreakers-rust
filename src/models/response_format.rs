@@ -22,6 +22,9 @@ pub enum ResponseFormat {
     #[serde(rename = "RESPONSE_FORMAT_CSV")]
     ResponseFormatCsv,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for ResponseFormat {
@@ -30,6 +33,7 @@ impl std::fmt::Display for ResponseFormat {
             Self::ResponseFormatUnspecified => write!(f, "RESPONSE_FORMAT_UNSPECIFIED"),
             Self::ResponseFormatJson => write!(f, "RESPONSE_FORMAT_JSON"),
             Self::ResponseFormatCsv => write!(f, "RESPONSE_FORMAT_CSV"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

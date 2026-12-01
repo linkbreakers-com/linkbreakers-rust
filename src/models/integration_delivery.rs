@@ -68,6 +68,9 @@ pub enum Moments {
     KindInteraction,
     #[serde(rename = "KIND_CONDITION")]
     KindCondition,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for Moments {
@@ -86,6 +89,9 @@ pub enum VisitorData {
     IntegrationVisitorDataAll,
     #[serde(rename = "INTEGRATION_VISITOR_DATA_SELECTED")]
     IntegrationVisitorDataSelected,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for VisitorData {

@@ -36,6 +36,9 @@ pub enum PlanLimitKey {
     #[serde(rename = "PLAN_LIMIT_KEY_MEDIA_STORAGE_MB")]
     PlanLimitKeyMediaStorageMb,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for PlanLimitKey {
@@ -51,6 +54,7 @@ impl std::fmt::Display for PlanLimitKey {
             Self::PlanLimitKeyAssistantMessagesPerMinute => write!(f, "PLAN_LIMIT_KEY_ASSISTANT_MESSAGES_PER_MINUTE"),
             Self::PlanLimitKeyLinksIncluded => write!(f, "PLAN_LIMIT_KEY_LINKS_INCLUDED"),
             Self::PlanLimitKeyMediaStorageMb => write!(f, "PLAN_LIMIT_KEY_MEDIA_STORAGE_MB"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

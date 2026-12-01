@@ -58,6 +58,9 @@ pub enum DeviceBrowserConditionValue {
     #[serde(rename = "DEVICE_BROWSER_CONDITION_VALUE_OTHER_IN_APP_BROWSER")]
     DeviceBrowserConditionValueOtherInAppBrowser,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for DeviceBrowserConditionValue {
@@ -84,6 +87,7 @@ impl std::fmt::Display for DeviceBrowserConditionValue {
             Self::DeviceBrowserConditionValueLine => write!(f, "DEVICE_BROWSER_CONDITION_VALUE_LINE"),
             Self::DeviceBrowserConditionValueGoogleApp => write!(f, "DEVICE_BROWSER_CONDITION_VALUE_GOOGLE_APP"),
             Self::DeviceBrowserConditionValueOtherInAppBrowser => write!(f, "DEVICE_BROWSER_CONDITION_VALUE_OTHER_IN_APP_BROWSER"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

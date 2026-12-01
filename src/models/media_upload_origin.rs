@@ -34,6 +34,9 @@ pub enum MediaUploadOrigin {
     #[serde(rename = "UPLOAD_ORIGIN_CONTACT_CARD_AVATAR")]
     UploadOriginContactCardAvatar,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for MediaUploadOrigin {
@@ -48,6 +51,7 @@ impl std::fmt::Display for MediaUploadOrigin {
             Self::UploadOriginOpenMedia => write!(f, "UPLOAD_ORIGIN_OPEN_MEDIA"),
             Self::UploadOriginAssistant => write!(f, "UPLOAD_ORIGIN_ASSISTANT"),
             Self::UploadOriginContactCardAvatar => write!(f, "UPLOAD_ORIGIN_CONTACT_CARD_AVATAR"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

@@ -22,6 +22,9 @@ pub enum BulkEditStatus {
     #[serde(rename = "BULK_EDIT_STATUS_FAILED")]
     BulkEditStatusFailed,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for BulkEditStatus {
@@ -30,6 +33,7 @@ impl std::fmt::Display for BulkEditStatus {
             Self::BulkEditStatusUnspecified => write!(f, "BULK_EDIT_STATUS_UNSPECIFIED"),
             Self::BulkEditStatusSucceeded => write!(f, "BULK_EDIT_STATUS_SUCCEEDED"),
             Self::BulkEditStatusFailed => write!(f, "BULK_EDIT_STATUS_FAILED"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

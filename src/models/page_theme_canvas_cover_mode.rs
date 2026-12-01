@@ -23,6 +23,9 @@ pub enum PageThemeCanvasCoverMode {
     #[serde(rename = "PAGE_THEME_BACKGROUND_COVER_MODE_PROGRESSIVE_BOTTOM")]
     PageThemeBackgroundCoverModeProgressiveBottom,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for PageThemeCanvasCoverMode {
@@ -32,6 +35,7 @@ impl std::fmt::Display for PageThemeCanvasCoverMode {
             Self::PageThemeBackgroundCoverModeFull => write!(f, "PAGE_THEME_BACKGROUND_COVER_MODE_FULL"),
             Self::PageThemeBackgroundCoverModeProgressiveTop => write!(f, "PAGE_THEME_BACKGROUND_COVER_MODE_PROGRESSIVE_TOP"),
             Self::PageThemeBackgroundCoverModeProgressiveBottom => write!(f, "PAGE_THEME_BACKGROUND_COVER_MODE_PROGRESSIVE_BOTTOM"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

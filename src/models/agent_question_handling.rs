@@ -26,6 +26,9 @@ pub enum AgentQuestionHandling {
     #[serde(rename = "AGENT_QUESTION_HANDLING_FREE_CONVERSATION")]
     AgentQuestionHandlingFreeConversation,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for AgentQuestionHandling {
@@ -36,6 +39,7 @@ impl std::fmt::Display for AgentQuestionHandling {
             Self::AgentQuestionHandlingAnswerBriefly => write!(f, "AGENT_QUESTION_HANDLING_ANSWER_BRIEFLY"),
             Self::AgentQuestionHandlingCollectOnly => write!(f, "AGENT_QUESTION_HANDLING_COLLECT_ONLY"),
             Self::AgentQuestionHandlingFreeConversation => write!(f, "AGENT_QUESTION_HANDLING_FREE_CONVERSATION"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

@@ -22,6 +22,9 @@ pub enum MediaVisibility {
     #[serde(rename = "VISIBILITY_PRIVATE")]
     VisibilityPrivate,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for MediaVisibility {
@@ -30,6 +33,7 @@ impl std::fmt::Display for MediaVisibility {
             Self::VisibilityUnspecified => write!(f, "VISIBILITY_UNSPECIFIED"),
             Self::VisibilityPublic => write!(f, "VISIBILITY_PUBLIC"),
             Self::VisibilityPrivate => write!(f, "VISIBILITY_PRIVATE"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

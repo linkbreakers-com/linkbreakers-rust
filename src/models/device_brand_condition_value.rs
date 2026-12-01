@@ -30,6 +30,9 @@ pub enum DeviceBrandConditionValue {
     #[serde(rename = "DEVICE_BRAND_CONDITION_VALUE_ONEPLUS")]
     DeviceBrandConditionValueOneplus,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for DeviceBrandConditionValue {
@@ -42,6 +45,7 @@ impl std::fmt::Display for DeviceBrandConditionValue {
             Self::DeviceBrandConditionValueHuawei => write!(f, "DEVICE_BRAND_CONDITION_VALUE_HUAWEI"),
             Self::DeviceBrandConditionValueXiaomi => write!(f, "DEVICE_BRAND_CONDITION_VALUE_XIAOMI"),
             Self::DeviceBrandConditionValueOneplus => write!(f, "DEVICE_BRAND_CONDITION_VALUE_ONEPLUS"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

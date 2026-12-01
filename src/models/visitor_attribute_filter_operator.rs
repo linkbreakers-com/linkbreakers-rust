@@ -64,6 +64,9 @@ pub enum VisitorAttributeFilterOperator {
     #[serde(rename = "VISITOR_ATTRIBUTE_FILTER_OPERATOR_NOT_EXISTS")]
     VisitorAttributeFilterOperatorNotExists,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for VisitorAttributeFilterOperator {
@@ -93,6 +96,7 @@ impl std::fmt::Display for VisitorAttributeFilterOperator {
             Self::VisitorAttributeFilterOperatorBooleanIsFalse => write!(f, "VISITOR_ATTRIBUTE_FILTER_OPERATOR_BOOLEAN_IS_FALSE"),
             Self::VisitorAttributeFilterOperatorExists => write!(f, "VISITOR_ATTRIBUTE_FILTER_OPERATOR_EXISTS"),
             Self::VisitorAttributeFilterOperatorNotExists => write!(f, "VISITOR_ATTRIBUTE_FILTER_OPERATOR_NOT_EXISTS"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

@@ -25,6 +25,9 @@ pub enum PageThemeCanvasTexture {
     #[serde(rename = "PAGE_THEME_CANVAS_TEXTURE_STARFIELD")]
     PageThemeCanvasTextureStarfield,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for PageThemeCanvasTexture {
@@ -35,6 +38,7 @@ impl std::fmt::Display for PageThemeCanvasTexture {
             Self::PageThemeCanvasTextureBrushed => write!(f, "PAGE_THEME_CANVAS_TEXTURE_BRUSHED"),
             Self::PageThemeCanvasTextureGrain => write!(f, "PAGE_THEME_CANVAS_TEXTURE_GRAIN"),
             Self::PageThemeCanvasTextureStarfield => write!(f, "PAGE_THEME_CANVAS_TEXTURE_STARFIELD"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

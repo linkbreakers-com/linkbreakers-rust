@@ -32,6 +32,9 @@ pub enum AssistantContextType {
     #[serde(rename = "ASSISTANT_CONTEXT_TYPE_WORKSPACE")]
     AssistantContextTypeWorkspace,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for AssistantContextType {
@@ -45,6 +48,7 @@ impl std::fmt::Display for AssistantContextType {
             Self::AssistantContextTypePageTheme => write!(f, "ASSISTANT_CONTEXT_TYPE_PAGE_THEME"),
             Self::AssistantContextTypeLinkAnalytics => write!(f, "ASSISTANT_CONTEXT_TYPE_LINK_ANALYTICS"),
             Self::AssistantContextTypeWorkspace => write!(f, "ASSISTANT_CONTEXT_TYPE_WORKSPACE"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

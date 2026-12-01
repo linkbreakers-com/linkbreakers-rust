@@ -28,6 +28,9 @@ pub enum FormTool {
     #[serde(rename = "FORM_TOOL_GOOGLE_FORMS")]
     FormToolGoogleForms,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for FormTool {
@@ -39,6 +42,7 @@ impl std::fmt::Display for FormTool {
             Self::FormToolJotform => write!(f, "FORM_TOOL_JOTFORM"),
             Self::FormToolPaperform => write!(f, "FORM_TOOL_PAPERFORM"),
             Self::FormToolGoogleForms => write!(f, "FORM_TOOL_GOOGLE_FORMS"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

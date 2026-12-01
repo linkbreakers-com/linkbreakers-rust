@@ -44,6 +44,9 @@ pub enum Type {
     CornersDotTypeTeardrop,
     #[serde(rename = "CORNERS_DOT_TYPE_STAR")]
     CornersDotTypeStar,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for Type {

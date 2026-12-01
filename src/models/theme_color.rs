@@ -49,6 +49,9 @@ pub enum Type {
     ThemeColorTypeLinear,
     #[serde(rename = "THEME_COLOR_TYPE_RADIAL")]
     ThemeColorTypeRadial,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for Type {

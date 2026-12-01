@@ -30,6 +30,9 @@ pub enum AgentRole {
     #[serde(rename = "AGENT_ROLE_CUSTOM")]
     AgentRoleCustom,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for AgentRole {
@@ -42,6 +45,7 @@ impl std::fmt::Display for AgentRole {
             Self::AgentRoleProductExpert => write!(f, "AGENT_ROLE_PRODUCT_EXPERT"),
             Self::AgentRoleSupportFaq => write!(f, "AGENT_ROLE_SUPPORT_FAQ"),
             Self::AgentRoleCustom => write!(f, "AGENT_ROLE_CUSTOM"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

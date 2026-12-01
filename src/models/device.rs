@@ -154,6 +154,9 @@ pub enum DeviceActor {
     DeviceActorUnknown,
     #[serde(rename = "DEVICE_ACTOR_AUTOMATED")]
     DeviceActorAutomated,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for DeviceActor {
@@ -176,6 +179,9 @@ pub enum DeviceType {
     DeviceTypeDesktop,
     #[serde(rename = "DEVICE_TYPE_UNKNOWN")]
     DeviceTypeUnknown,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for DeviceType {
@@ -216,6 +222,9 @@ pub enum InAppBrowser {
     InAppBrowserGoogleApp,
     #[serde(rename = "IN_APP_BROWSER_OTHER")]
     InAppBrowserOther,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for InAppBrowser {

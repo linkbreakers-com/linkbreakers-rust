@@ -80,6 +80,9 @@ pub enum ApiScope {
     #[serde(rename = "API_SCOPE_AGENTS_WRITE")]
     ApiScopeAgentsWrite,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for ApiScope {
@@ -117,6 +120,7 @@ impl std::fmt::Display for ApiScope {
             Self::ApiScopeAssistantWrite => write!(f, "API_SCOPE_ASSISTANT_WRITE"),
             Self::ApiScopeAgentsRead => write!(f, "API_SCOPE_AGENTS_READ"),
             Self::ApiScopeAgentsWrite => write!(f, "API_SCOPE_AGENTS_WRITE"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

@@ -22,6 +22,9 @@ pub enum DnsRecordType {
     #[serde(rename = "DNS_RECORD_TYPE_TXT")]
     DnsRecordTypeTxt,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for DnsRecordType {
@@ -30,6 +33,7 @@ impl std::fmt::Display for DnsRecordType {
             Self::DnsRecordTypeUnspecified => write!(f, "DNS_RECORD_TYPE_UNSPECIFIED"),
             Self::DnsRecordTypeCname => write!(f, "DNS_RECORD_TYPE_CNAME"),
             Self::DnsRecordTypeTxt => write!(f, "DNS_RECORD_TYPE_TXT"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

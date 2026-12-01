@@ -72,6 +72,9 @@ pub enum Status {
     LinkJobStatusSucceeded,
     #[serde(rename = "LINK_JOB_STATUS_FAILED")]
     LinkJobStatusFailed,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for Status {
@@ -86,6 +89,9 @@ pub enum Type {
     LinkJobTypeUnspecified,
     #[serde(rename = "LINK_JOB_TYPE_BULK_CREATE")]
     LinkJobTypeBulkCreate,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for Type {

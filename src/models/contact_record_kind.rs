@@ -24,6 +24,9 @@ pub enum ContactRecordKind {
     #[serde(rename = "CONTACT_RECORD_KIND_DEAL")]
     ContactRecordKindDeal,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for ContactRecordKind {
@@ -33,6 +36,7 @@ impl std::fmt::Display for ContactRecordKind {
             Self::ContactRecordKindContactOnly => write!(f, "CONTACT_RECORD_KIND_CONTACT_ONLY"),
             Self::ContactRecordKindLead => write!(f, "CONTACT_RECORD_KIND_LEAD"),
             Self::ContactRecordKindDeal => write!(f, "CONTACT_RECORD_KIND_DEAL"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

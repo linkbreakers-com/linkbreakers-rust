@@ -26,6 +26,9 @@ pub enum VisitorSortField {
     #[serde(rename = "VISITOR_SORT_FIELD_QRCODE_COUNT")]
     VisitorSortFieldQrcodeCount,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for VisitorSortField {
@@ -36,6 +39,7 @@ impl std::fmt::Display for VisitorSortField {
             Self::VisitorSortFieldVisitCount => write!(f, "VISITOR_SORT_FIELD_VISIT_COUNT"),
             Self::VisitorSortFieldDeviceCount => write!(f, "VISITOR_SORT_FIELD_DEVICE_COUNT"),
             Self::VisitorSortFieldQrcodeCount => write!(f, "VISITOR_SORT_FIELD_QRCODE_COUNT"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

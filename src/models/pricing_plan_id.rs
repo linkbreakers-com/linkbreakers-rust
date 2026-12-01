@@ -26,6 +26,9 @@ pub enum PricingPlanId {
     #[serde(rename = "PRICING_PLAN_ID_ENTERPRISE")]
     PricingPlanIdEnterprise,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for PricingPlanId {
@@ -36,6 +39,7 @@ impl std::fmt::Display for PricingPlanId {
             Self::PricingPlanIdLight => write!(f, "PRICING_PLAN_ID_LIGHT"),
             Self::PricingPlanIdPro => write!(f, "PRICING_PLAN_ID_PRO"),
             Self::PricingPlanIdEnterprise => write!(f, "PRICING_PLAN_ID_ENTERPRISE"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

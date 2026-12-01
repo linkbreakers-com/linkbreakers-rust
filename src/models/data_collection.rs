@@ -24,6 +24,9 @@ pub enum DataCollection {
     #[serde(rename = "DATA_COLLECTION_ADVANCED")]
     DataCollectionAdvanced,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for DataCollection {
@@ -33,6 +36,7 @@ impl std::fmt::Display for DataCollection {
             Self::DataCollectionNone => write!(f, "DATA_COLLECTION_NONE"),
             Self::DataCollectionBasic => write!(f, "DATA_COLLECTION_BASIC"),
             Self::DataCollectionAdvanced => write!(f, "DATA_COLLECTION_ADVANCED"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

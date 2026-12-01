@@ -26,6 +26,9 @@ pub enum LinkJobStatus {
     #[serde(rename = "LINK_JOB_STATUS_FAILED")]
     LinkJobStatusFailed,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for LinkJobStatus {
@@ -36,6 +39,7 @@ impl std::fmt::Display for LinkJobStatus {
             Self::LinkJobStatusRunning => write!(f, "LINK_JOB_STATUS_RUNNING"),
             Self::LinkJobStatusSucceeded => write!(f, "LINK_JOB_STATUS_SUCCEEDED"),
             Self::LinkJobStatusFailed => write!(f, "LINK_JOB_STATUS_FAILED"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

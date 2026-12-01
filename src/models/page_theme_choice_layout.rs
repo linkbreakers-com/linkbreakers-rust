@@ -21,6 +21,9 @@ pub enum PageThemeChoiceLayout {
     #[serde(rename = "PAGE_THEME_CHOICE_LAYOUT_ROWS")]
     PageThemeChoiceLayoutRows,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for PageThemeChoiceLayout {
@@ -29,6 +32,7 @@ impl std::fmt::Display for PageThemeChoiceLayout {
             Self::PageThemeChoiceLayoutUnspecified => write!(f, "PAGE_THEME_CHOICE_LAYOUT_UNSPECIFIED"),
             Self::PageThemeChoiceLayoutAuto => write!(f, "PAGE_THEME_CHOICE_LAYOUT_AUTO"),
             Self::PageThemeChoiceLayoutRows => write!(f, "PAGE_THEME_CHOICE_LAYOUT_ROWS"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

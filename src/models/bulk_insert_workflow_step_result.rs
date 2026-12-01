@@ -59,6 +59,9 @@ pub enum Status {
     BulkEditStatusSucceeded,
     #[serde(rename = "BULK_EDIT_STATUS_FAILED")]
     BulkEditStatusFailed,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for Status {

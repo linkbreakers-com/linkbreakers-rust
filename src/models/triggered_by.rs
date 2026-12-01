@@ -20,6 +20,9 @@ pub enum TriggeredBy {
     #[serde(rename = "TRIGGERED_BY_VISITOR")]
     TriggeredByVisitor,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for TriggeredBy {
@@ -27,6 +30,7 @@ impl std::fmt::Display for TriggeredBy {
         match self {
             Self::TriggeredByUnspecified => write!(f, "TRIGGERED_BY_UNSPECIFIED"),
             Self::TriggeredByVisitor => write!(f, "TRIGGERED_BY_VISITOR"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

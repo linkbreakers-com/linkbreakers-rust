@@ -24,6 +24,9 @@ pub enum WebhookStatus {
     #[serde(rename = "WEBHOOK_STATUS_PAUSED")]
     WebhookStatusPaused,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for WebhookStatus {
@@ -33,6 +36,7 @@ impl std::fmt::Display for WebhookStatus {
             Self::WebhookStatusActive => write!(f, "WEBHOOK_STATUS_ACTIVE"),
             Self::WebhookStatusDisabled => write!(f, "WEBHOOK_STATUS_DISABLED"),
             Self::WebhookStatusPaused => write!(f, "WEBHOOK_STATUS_PAUSED"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

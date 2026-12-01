@@ -26,6 +26,9 @@ pub enum WorkflowStepKind {
     #[serde(rename = "KIND_CONDITION")]
     KindCondition,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for WorkflowStepKind {
@@ -36,6 +39,7 @@ impl std::fmt::Display for WorkflowStepKind {
             Self::KindExit => write!(f, "KIND_EXIT"),
             Self::KindInteraction => write!(f, "KIND_INTERACTION"),
             Self::KindCondition => write!(f, "KIND_CONDITION"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

@@ -28,6 +28,9 @@ pub enum LocationRequestOutcome {
     #[serde(rename = "LOCATION_REQUEST_OUTCOME_ALREADY_SHARED")]
     LocationRequestOutcomeAlreadyShared,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for LocationRequestOutcome {
@@ -39,6 +42,7 @@ impl std::fmt::Display for LocationRequestOutcome {
             Self::LocationRequestOutcomeSkipped => write!(f, "LOCATION_REQUEST_OUTCOME_SKIPPED"),
             Self::LocationRequestOutcomeUnavailable => write!(f, "LOCATION_REQUEST_OUTCOME_UNAVAILABLE"),
             Self::LocationRequestOutcomeAlreadyShared => write!(f, "LOCATION_REQUEST_OUTCOME_ALREADY_SHARED"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

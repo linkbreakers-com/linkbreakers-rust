@@ -29,6 +29,9 @@ pub enum PageThemeBorderStyle {
     #[serde(rename = "PAGE_THEME_BORDER_STYLE_RIDGE")]
     PageThemeBorderStyleRidge,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for PageThemeBorderStyle {
@@ -41,6 +44,7 @@ impl std::fmt::Display for PageThemeBorderStyle {
             Self::PageThemeBorderStyleDouble => write!(f, "PAGE_THEME_BORDER_STYLE_DOUBLE"),
             Self::PageThemeBorderStyleGroove => write!(f, "PAGE_THEME_BORDER_STYLE_GROOVE"),
             Self::PageThemeBorderStyleRidge => write!(f, "PAGE_THEME_BORDER_STYLE_RIDGE"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

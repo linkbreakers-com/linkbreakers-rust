@@ -30,6 +30,9 @@ pub enum AgentGuardrail {
     #[serde(rename = "AGENT_GUARDRAIL_DECLINE_OFFENSIVE")]
     AgentGuardrailDeclineOffensive,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for AgentGuardrail {
@@ -42,6 +45,7 @@ impl std::fmt::Display for AgentGuardrail {
             Self::AgentGuardrailNoCompetitors => write!(f, "AGENT_GUARDRAIL_NO_COMPETITORS"),
             Self::AgentGuardrailNoProfessionalAdvice => write!(f, "AGENT_GUARDRAIL_NO_PROFESSIONAL_ADVICE"),
             Self::AgentGuardrailDeclineOffensive => write!(f, "AGENT_GUARDRAIL_DECLINE_OFFENSIVE"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

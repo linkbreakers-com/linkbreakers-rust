@@ -40,6 +40,9 @@ pub enum FormFieldType {
     #[serde(rename = "FORM_FIELD_TYPE_CONSENT")]
     FormFieldTypeConsent,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for FormFieldType {
@@ -57,6 +60,7 @@ impl std::fmt::Display for FormFieldType {
             Self::FormFieldTypeDate => write!(f, "FORM_FIELD_TYPE_DATE"),
             Self::FormFieldTypeRating => write!(f, "FORM_FIELD_TYPE_RATING"),
             Self::FormFieldTypeConsent => write!(f, "FORM_FIELD_TYPE_CONSENT"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

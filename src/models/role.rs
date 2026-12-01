@@ -24,6 +24,9 @@ pub enum Role {
     #[serde(rename = "ROLE_TECH")]
     RoleTech,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for Role {
@@ -33,6 +36,7 @@ impl std::fmt::Display for Role {
             Self::RoleViewer => write!(f, "ROLE_VIEWER"),
             Self::RoleAdmin => write!(f, "ROLE_ADMIN"),
             Self::RoleTech => write!(f, "ROLE_TECH"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

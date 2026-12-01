@@ -28,6 +28,9 @@ pub enum PlanLimitKind {
     #[serde(rename = "PLAN_LIMIT_KIND_METERED")]
     PlanLimitKindMetered,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for PlanLimitKind {
@@ -39,6 +42,7 @@ impl std::fmt::Display for PlanLimitKind {
             Self::PlanLimitKindPerMinute => write!(f, "PLAN_LIMIT_KIND_PER_MINUTE"),
             Self::PlanLimitKindUnlimited => write!(f, "PLAN_LIMIT_KIND_UNLIMITED"),
             Self::PlanLimitKindMetered => write!(f, "PLAN_LIMIT_KIND_METERED"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

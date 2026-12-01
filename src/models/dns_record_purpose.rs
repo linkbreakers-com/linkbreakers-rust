@@ -26,6 +26,9 @@ pub enum DnsRecordPurpose {
     #[serde(rename = "DNS_RECORD_PURPOSE_CERTIFICATE_VALIDATION")]
     DnsRecordPurposeCertificateValidation,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for DnsRecordPurpose {
@@ -36,6 +39,7 @@ impl std::fmt::Display for DnsRecordPurpose {
             Self::DnsRecordPurposeCertificateDelegation => write!(f, "DNS_RECORD_PURPOSE_CERTIFICATE_DELEGATION"),
             Self::DnsRecordPurposeOwnership => write!(f, "DNS_RECORD_PURPOSE_OWNERSHIP"),
             Self::DnsRecordPurposeCertificateValidation => write!(f, "DNS_RECORD_PURPOSE_CERTIFICATE_VALIDATION"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

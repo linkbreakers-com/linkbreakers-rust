@@ -24,6 +24,9 @@ pub enum BillingInterval {
     #[serde(rename = "BILLING_INTERVAL_ONE_TIME")]
     BillingIntervalOneTime,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for BillingInterval {
@@ -33,6 +36,7 @@ impl std::fmt::Display for BillingInterval {
             Self::BillingIntervalMonth => write!(f, "BILLING_INTERVAL_MONTH"),
             Self::BillingIntervalYear => write!(f, "BILLING_INTERVAL_YEAR"),
             Self::BillingIntervalOneTime => write!(f, "BILLING_INTERVAL_ONE_TIME"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

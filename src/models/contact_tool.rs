@@ -44,6 +44,9 @@ pub enum ContactTool {
     #[serde(rename = "CONTACT_TOOL_ZOHO_CRM")]
     ContactToolZohoCrm,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for ContactTool {
@@ -63,6 +66,7 @@ impl std::fmt::Display for ContactTool {
             Self::ContactToolHubspot => write!(f, "CONTACT_TOOL_HUBSPOT"),
             Self::ContactToolSalesforce => write!(f, "CONTACT_TOOL_SALESFORCE"),
             Self::ContactToolZohoCrm => write!(f, "CONTACT_TOOL_ZOHO_CRM"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

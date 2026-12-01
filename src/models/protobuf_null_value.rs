@@ -18,12 +18,16 @@ pub enum ProtobufNullValue {
     #[serde(rename = "NULL_VALUE")]
     NullValue,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for ProtobufNullValue {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         match self {
             Self::NullValue => write!(f, "NULL_VALUE"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

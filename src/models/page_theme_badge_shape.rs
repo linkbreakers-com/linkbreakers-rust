@@ -23,6 +23,9 @@ pub enum PageThemeBadgeShape {
     #[serde(rename = "PAGE_THEME_BADGE_SHAPE_ROUNDED")]
     PageThemeBadgeShapeRounded,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for PageThemeBadgeShape {
@@ -32,6 +35,7 @@ impl std::fmt::Display for PageThemeBadgeShape {
             Self::PageThemeBadgeShapeCircle => write!(f, "PAGE_THEME_BADGE_SHAPE_CIRCLE"),
             Self::PageThemeBadgeShapeSquare => write!(f, "PAGE_THEME_BADGE_SHAPE_SQUARE"),
             Self::PageThemeBadgeShapeRounded => write!(f, "PAGE_THEME_BADGE_SHAPE_ROUNDED"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

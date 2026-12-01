@@ -120,6 +120,9 @@ pub enum BadgeShape {
     PageThemeBadgeShapeSquare,
     #[serde(rename = "PAGE_THEME_BADGE_SHAPE_ROUNDED")]
     PageThemeBadgeShapeRounded,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for BadgeShape {
@@ -136,6 +139,9 @@ pub enum BodyAlign {
     PageThemeTextAlignCenter,
     #[serde(rename = "PAGE_THEME_TEXT_ALIGN_LEFT")]
     PageThemeTextAlignLeft,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for BodyAlign {
@@ -154,6 +160,9 @@ pub enum CanvasCoverMode {
     PageThemeBackgroundCoverModeProgressiveTop,
     #[serde(rename = "PAGE_THEME_BACKGROUND_COVER_MODE_PROGRESSIVE_BOTTOM")]
     PageThemeBackgroundCoverModeProgressiveBottom,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for CanvasCoverMode {
@@ -174,6 +183,9 @@ pub enum CanvasTexture {
     PageThemeCanvasTextureGrain,
     #[serde(rename = "PAGE_THEME_CANVAS_TEXTURE_STARFIELD")]
     PageThemeCanvasTextureStarfield,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for CanvasTexture {
@@ -190,6 +202,9 @@ pub enum ChoiceLayout {
     PageThemeChoiceLayoutAuto,
     #[serde(rename = "PAGE_THEME_CHOICE_LAYOUT_ROWS")]
     PageThemeChoiceLayoutRows,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for ChoiceLayout {
@@ -206,6 +221,9 @@ pub enum HeadingAlign {
     PageThemeTextAlignCenter,
     #[serde(rename = "PAGE_THEME_TEXT_ALIGN_LEFT")]
     PageThemeTextAlignLeft,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for HeadingAlign {
@@ -222,6 +240,9 @@ pub enum QuestionStyle {
     PageThemeQuestionStyleLabel,
     #[serde(rename = "PAGE_THEME_QUESTION_STYLE_HEADLINE")]
     PageThemeQuestionStyleHeadline,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for QuestionStyle {
@@ -238,6 +259,9 @@ pub enum VisitorExperience {
     PageThemeVisitorExperienceClassic,
     #[serde(rename = "PAGE_THEME_VISITOR_EXPERIENCE_FOCUSED")]
     PageThemeVisitorExperienceFocused,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for VisitorExperience {

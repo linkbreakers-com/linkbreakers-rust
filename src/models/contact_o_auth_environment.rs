@@ -22,6 +22,9 @@ pub enum ContactOAuthEnvironment {
     #[serde(rename = "CONTACT_OAUTH_ENVIRONMENT_SANDBOX")]
     ContactOauthEnvironmentSandbox,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for ContactOAuthEnvironment {
@@ -30,6 +33,7 @@ impl std::fmt::Display for ContactOAuthEnvironment {
             Self::ContactOauthEnvironmentUnspecified => write!(f, "CONTACT_OAUTH_ENVIRONMENT_UNSPECIFIED"),
             Self::ContactOauthEnvironmentProduction => write!(f, "CONTACT_OAUTH_ENVIRONMENT_PRODUCTION"),
             Self::ContactOauthEnvironmentSandbox => write!(f, "CONTACT_OAUTH_ENVIRONMENT_SANDBOX"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

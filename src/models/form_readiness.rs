@@ -32,6 +32,9 @@ pub enum FormReadiness {
     #[serde(rename = "FORM_READINESS_OTHER_LINK_CHOSEN")]
     FormReadinessOtherLinkChosen,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for FormReadiness {
@@ -45,6 +48,7 @@ impl std::fmt::Display for FormReadiness {
             Self::FormReadinessNotChecked => write!(f, "FORM_READINESS_NOT_CHECKED"),
             Self::FormReadinessNeedsAccess => write!(f, "FORM_READINESS_NEEDS_ACCESS"),
             Self::FormReadinessOtherLinkChosen => write!(f, "FORM_READINESS_OTHER_LINK_CHOSEN"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

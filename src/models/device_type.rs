@@ -28,6 +28,9 @@ pub enum DeviceType {
     #[serde(rename = "DEVICE_TYPE_UNKNOWN")]
     DeviceTypeUnknown,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for DeviceType {
@@ -39,6 +42,7 @@ impl std::fmt::Display for DeviceType {
             Self::DeviceTypeTablet => write!(f, "DEVICE_TYPE_TABLET"),
             Self::DeviceTypeDesktop => write!(f, "DEVICE_TYPE_DESKTOP"),
             Self::DeviceTypeUnknown => write!(f, "DEVICE_TYPE_UNKNOWN"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

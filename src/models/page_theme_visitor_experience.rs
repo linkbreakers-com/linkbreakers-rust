@@ -21,6 +21,9 @@ pub enum PageThemeVisitorExperience {
     #[serde(rename = "PAGE_THEME_VISITOR_EXPERIENCE_FOCUSED")]
     PageThemeVisitorExperienceFocused,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for PageThemeVisitorExperience {
@@ -29,6 +32,7 @@ impl std::fmt::Display for PageThemeVisitorExperience {
             Self::PageThemeVisitorExperienceUnspecified => write!(f, "PAGE_THEME_VISITOR_EXPERIENCE_UNSPECIFIED"),
             Self::PageThemeVisitorExperienceClassic => write!(f, "PAGE_THEME_VISITOR_EXPERIENCE_CLASSIC"),
             Self::PageThemeVisitorExperienceFocused => write!(f, "PAGE_THEME_VISITOR_EXPERIENCE_FOCUSED"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

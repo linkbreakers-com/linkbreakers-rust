@@ -28,6 +28,9 @@ pub enum MediaType {
     #[serde(rename = "TYPE_OPEN_MEDIA")]
     TypeOpenMedia,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for MediaType {
@@ -39,6 +42,7 @@ impl std::fmt::Display for MediaType {
             Self::TypeBadge => write!(f, "TYPE_BADGE"),
             Self::TypeFooterLogo => write!(f, "TYPE_FOOTER_LOGO"),
             Self::TypeOpenMedia => write!(f, "TYPE_OPEN_MEDIA"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

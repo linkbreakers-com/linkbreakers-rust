@@ -28,6 +28,9 @@ pub enum MediaUsage {
     #[serde(rename = "USAGE_OPEN_MEDIA")]
     UsageOpenMedia,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for MediaUsage {
@@ -39,6 +42,7 @@ impl std::fmt::Display for MediaUsage {
             Self::UsageBadge => write!(f, "USAGE_BADGE"),
             Self::UsageFooterLogo => write!(f, "USAGE_FOOTER_LOGO"),
             Self::UsageOpenMedia => write!(f, "USAGE_OPEN_MEDIA"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

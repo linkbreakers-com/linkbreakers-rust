@@ -22,6 +22,9 @@ pub enum WidgetTabView {
     #[serde(rename = "WIDGET_TAB_VIEW_MAP")]
     WidgetTabViewMap,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for WidgetTabView {
@@ -30,6 +33,7 @@ impl std::fmt::Display for WidgetTabView {
             Self::WidgetTabViewUnspecified => write!(f, "WIDGET_TAB_VIEW_UNSPECIFIED"),
             Self::WidgetTabViewChart => write!(f, "WIDGET_TAB_VIEW_CHART"),
             Self::WidgetTabViewMap => write!(f, "WIDGET_TAB_VIEW_MAP"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

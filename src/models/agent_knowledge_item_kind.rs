@@ -24,6 +24,9 @@ pub enum AgentKnowledgeItemKind {
     #[serde(rename = "AGENT_KNOWLEDGE_ITEM_KIND_MEDIA")]
     AgentKnowledgeItemKindMedia,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for AgentKnowledgeItemKind {
@@ -33,6 +36,7 @@ impl std::fmt::Display for AgentKnowledgeItemKind {
             Self::AgentKnowledgeItemKindMarkdown => write!(f, "AGENT_KNOWLEDGE_ITEM_KIND_MARKDOWN"),
             Self::AgentKnowledgeItemKindWebPage => write!(f, "AGENT_KNOWLEDGE_ITEM_KIND_WEB_PAGE"),
             Self::AgentKnowledgeItemKindMedia => write!(f, "AGENT_KNOWLEDGE_ITEM_KIND_MEDIA"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

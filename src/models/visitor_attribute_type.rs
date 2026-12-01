@@ -28,6 +28,9 @@ pub enum VisitorAttributeType {
     #[serde(rename = "VISITOR_ATTRIBUTE_TYPE_ENUM")]
     VisitorAttributeTypeEnum,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for VisitorAttributeType {
@@ -39,6 +42,7 @@ impl std::fmt::Display for VisitorAttributeType {
             Self::VisitorAttributeTypeBoolean => write!(f, "VISITOR_ATTRIBUTE_TYPE_BOOLEAN"),
             Self::VisitorAttributeTypeDate => write!(f, "VISITOR_ATTRIBUTE_TYPE_DATE"),
             Self::VisitorAttributeTypeEnum => write!(f, "VISITOR_ATTRIBUTE_TYPE_ENUM"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

@@ -21,6 +21,9 @@ pub enum PageThemeQuestionStyle {
     #[serde(rename = "PAGE_THEME_QUESTION_STYLE_HEADLINE")]
     PageThemeQuestionStyleHeadline,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for PageThemeQuestionStyle {
@@ -29,6 +32,7 @@ impl std::fmt::Display for PageThemeQuestionStyle {
             Self::PageThemeQuestionStyleUnspecified => write!(f, "PAGE_THEME_QUESTION_STYLE_UNSPECIFIED"),
             Self::PageThemeQuestionStyleLabel => write!(f, "PAGE_THEME_QUESTION_STYLE_LABEL"),
             Self::PageThemeQuestionStyleHeadline => write!(f, "PAGE_THEME_QUESTION_STYLE_HEADLINE"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

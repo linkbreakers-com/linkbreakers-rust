@@ -21,6 +21,9 @@ pub enum ChatBotMessageAuthor {
     #[serde(rename = "CHAT_BOT_MESSAGE_AUTHOR_VISITOR")]
     ChatBotMessageAuthorVisitor,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for ChatBotMessageAuthor {
@@ -29,6 +32,7 @@ impl std::fmt::Display for ChatBotMessageAuthor {
             Self::ChatBotMessageAuthorUnspecified => write!(f, "CHAT_BOT_MESSAGE_AUTHOR_UNSPECIFIED"),
             Self::ChatBotMessageAuthorAgent => write!(f, "CHAT_BOT_MESSAGE_AUTHOR_AGENT"),
             Self::ChatBotMessageAuthorVisitor => write!(f, "CHAT_BOT_MESSAGE_AUTHOR_VISITOR"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

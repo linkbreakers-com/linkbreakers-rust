@@ -52,6 +52,9 @@ pub enum Type {
     DotsTypeHexagon,
     #[serde(rename = "DOTS_TYPE_OCTAGON")]
     DotsTypeOctagon,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for Type {

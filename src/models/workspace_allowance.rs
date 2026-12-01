@@ -108,6 +108,9 @@ pub enum Key {
     PlanLimitKeyLinksIncluded,
     #[serde(rename = "PLAN_LIMIT_KEY_MEDIA_STORAGE_MB")]
     PlanLimitKeyMediaStorageMb,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for Key {
@@ -130,6 +133,9 @@ pub enum Kind {
     PlanLimitKindUnlimited,
     #[serde(rename = "PLAN_LIMIT_KIND_METERED")]
     PlanLimitKindMetered,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for Kind {

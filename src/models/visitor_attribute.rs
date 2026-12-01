@@ -59,6 +59,9 @@ pub enum Type {
     VisitorAttributeTypeDate,
     #[serde(rename = "VISITOR_ATTRIBUTE_TYPE_ENUM")]
     VisitorAttributeTypeEnum,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for Type {

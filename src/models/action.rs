@@ -22,6 +22,9 @@ pub enum Action {
     #[serde(rename = "ACTION_CLICK")]
     ActionClick,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for Action {
@@ -30,6 +33,7 @@ impl std::fmt::Display for Action {
             Self::ActionUnspecified => write!(f, "ACTION_UNSPECIFIED"),
             Self::ActionScan => write!(f, "ACTION_SCAN"),
             Self::ActionClick => write!(f, "ACTION_CLICK"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

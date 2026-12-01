@@ -36,6 +36,9 @@ pub enum MediaReferenceType {
     #[serde(rename = "TYPE_AGENT_KNOWLEDGE")]
     TypeAgentKnowledge,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for MediaReferenceType {
@@ -51,6 +54,7 @@ impl std::fmt::Display for MediaReferenceType {
             Self::TypeStepBadge => write!(f, "TYPE_STEP_BADGE"),
             Self::TypeStepCover => write!(f, "TYPE_STEP_COVER"),
             Self::TypeAgentKnowledge => write!(f, "TYPE_AGENT_KNOWLEDGE"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

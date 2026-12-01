@@ -56,6 +56,9 @@ pub enum BorderStyle {
     PageThemeBorderStyleGroove,
     #[serde(rename = "PAGE_THEME_BORDER_STYLE_RIDGE")]
     PageThemeBorderStyleRidge,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for BorderStyle {
@@ -72,6 +75,9 @@ pub enum Variant {
     PageThemeContainerVariantRounded,
     #[serde(rename = "PAGE_THEME_CONTAINER_VARIANT_SQUARE")]
     PageThemeContainerVariantSquare,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for Variant {

@@ -24,6 +24,9 @@ pub enum AgentReplyLength {
     #[serde(rename = "AGENT_REPLY_LENGTH_DETAILED")]
     AgentReplyLengthDetailed,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for AgentReplyLength {
@@ -33,6 +36,7 @@ impl std::fmt::Display for AgentReplyLength {
             Self::AgentReplyLengthShort => write!(f, "AGENT_REPLY_LENGTH_SHORT"),
             Self::AgentReplyLengthMedium => write!(f, "AGENT_REPLY_LENGTH_MEDIUM"),
             Self::AgentReplyLengthDetailed => write!(f, "AGENT_REPLY_LENGTH_DETAILED"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

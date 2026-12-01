@@ -34,6 +34,9 @@ pub enum GroupByDimension {
     #[serde(rename = "GROUP_BY_DIMENSION_IN_APP_BROWSER_VERSION")]
     GroupByDimensionInAppBrowserVersion,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for GroupByDimension {
@@ -48,6 +51,7 @@ impl std::fmt::Display for GroupByDimension {
             Self::GroupByDimensionPlatform => write!(f, "GROUP_BY_DIMENSION_PLATFORM"),
             Self::GroupByDimensionInAppBrowser => write!(f, "GROUP_BY_DIMENSION_IN_APP_BROWSER"),
             Self::GroupByDimensionInAppBrowserVersion => write!(f, "GROUP_BY_DIMENSION_IN_APP_BROWSER_VERSION"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

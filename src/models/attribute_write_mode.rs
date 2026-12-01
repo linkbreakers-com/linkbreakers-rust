@@ -22,6 +22,9 @@ pub enum AttributeWriteMode {
     #[serde(rename = "ATTRIBUTE_WRITE_MODE_SET_ONCE")]
     AttributeWriteModeSetOnce,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for AttributeWriteMode {
@@ -30,6 +33,7 @@ impl std::fmt::Display for AttributeWriteMode {
             Self::AttributeWriteModeUnspecified => write!(f, "ATTRIBUTE_WRITE_MODE_UNSPECIFIED"),
             Self::AttributeWriteModeSet => write!(f, "ATTRIBUTE_WRITE_MODE_SET"),
             Self::AttributeWriteModeSetOnce => write!(f, "ATTRIBUTE_WRITE_MODE_SET_ONCE"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

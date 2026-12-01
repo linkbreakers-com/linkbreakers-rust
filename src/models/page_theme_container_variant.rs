@@ -21,6 +21,9 @@ pub enum PageThemeContainerVariant {
     #[serde(rename = "PAGE_THEME_CONTAINER_VARIANT_SQUARE")]
     PageThemeContainerVariantSquare,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for PageThemeContainerVariant {
@@ -29,6 +32,7 @@ impl std::fmt::Display for PageThemeContainerVariant {
             Self::PageThemeContainerVariantUnspecified => write!(f, "PAGE_THEME_CONTAINER_VARIANT_UNSPECIFIED"),
             Self::PageThemeContainerVariantRounded => write!(f, "PAGE_THEME_CONTAINER_VARIANT_ROUNDED"),
             Self::PageThemeContainerVariantSquare => write!(f, "PAGE_THEME_CONTAINER_VARIANT_SQUARE"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

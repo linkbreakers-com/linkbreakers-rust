@@ -20,6 +20,9 @@ pub enum PlanFeature {
     #[serde(rename = "PLAN_FEATURE_BRAND_FREE_PAGES")]
     PlanFeatureBrandFreePages,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for PlanFeature {
@@ -27,6 +30,7 @@ impl std::fmt::Display for PlanFeature {
         match self {
             Self::PlanFeatureUnspecified => write!(f, "PLAN_FEATURE_UNSPECIFIED"),
             Self::PlanFeatureBrandFreePages => write!(f, "PLAN_FEATURE_BRAND_FREE_PAGES"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

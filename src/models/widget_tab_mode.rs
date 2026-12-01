@@ -22,6 +22,9 @@ pub enum WidgetTabMode {
     #[serde(rename = "WIDGET_TAB_MODE_ASSISTANT_SUMMARY")]
     WidgetTabModeAssistantSummary,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for WidgetTabMode {
@@ -30,6 +33,7 @@ impl std::fmt::Display for WidgetTabMode {
             Self::WidgetTabModeUnspecified => write!(f, "WIDGET_TAB_MODE_UNSPECIFIED"),
             Self::WidgetTabModeData => write!(f, "WIDGET_TAB_MODE_DATA"),
             Self::WidgetTabModeAssistantSummary => write!(f, "WIDGET_TAB_MODE_ASSISTANT_SUMMARY"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

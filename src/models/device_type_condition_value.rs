@@ -26,6 +26,9 @@ pub enum DeviceTypeConditionValue {
     #[serde(rename = "DEVICE_TYPE_CONDITION_VALUE_UNKNOWN")]
     DeviceTypeConditionValueUnknown,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for DeviceTypeConditionValue {
@@ -36,6 +39,7 @@ impl std::fmt::Display for DeviceTypeConditionValue {
             Self::DeviceTypeConditionValueDesktop => write!(f, "DEVICE_TYPE_CONDITION_VALUE_DESKTOP"),
             Self::DeviceTypeConditionValueTablet => write!(f, "DEVICE_TYPE_CONDITION_VALUE_TABLET"),
             Self::DeviceTypeConditionValueUnknown => write!(f, "DEVICE_TYPE_CONDITION_VALUE_UNKNOWN"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

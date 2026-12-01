@@ -32,6 +32,9 @@ pub enum PageThemeFontFamily {
     #[serde(rename = "PAGE_THEME_FONT_FAMILY_COURIER_NEW")]
     PageThemeFontFamilyCourierNew,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for PageThemeFontFamily {
@@ -45,6 +48,7 @@ impl std::fmt::Display for PageThemeFontFamily {
             Self::PageThemeFontFamilyGeorgia => write!(f, "PAGE_THEME_FONT_FAMILY_GEORGIA"),
             Self::PageThemeFontFamilyTimesNewRoman => write!(f, "PAGE_THEME_FONT_FAMILY_TIMES_NEW_ROMAN"),
             Self::PageThemeFontFamilyCourierNew => write!(f, "PAGE_THEME_FONT_FAMILY_COURIER_NEW"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

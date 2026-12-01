@@ -22,6 +22,9 @@ pub enum RetargetingPixelScopeType {
     #[serde(rename = "RETARGETING_PIXEL_SCOPE_TYPE_SELECTED_LINKS")]
     RetargetingPixelScopeTypeSelectedLinks,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for RetargetingPixelScopeType {
@@ -30,6 +33,7 @@ impl std::fmt::Display for RetargetingPixelScopeType {
             Self::RetargetingPixelScopeTypeUnspecified => write!(f, "RETARGETING_PIXEL_SCOPE_TYPE_UNSPECIFIED"),
             Self::RetargetingPixelScopeTypeAllLinks => write!(f, "RETARGETING_PIXEL_SCOPE_TYPE_ALL_LINKS"),
             Self::RetargetingPixelScopeTypeSelectedLinks => write!(f, "RETARGETING_PIXEL_SCOPE_TYPE_SELECTED_LINKS"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

@@ -24,6 +24,9 @@ pub enum SlackIntegrationStatus {
     #[serde(rename = "SLACK_INTEGRATION_STATUS_DISCONNECTED")]
     SlackIntegrationStatusDisconnected,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for SlackIntegrationStatus {
@@ -33,6 +36,7 @@ impl std::fmt::Display for SlackIntegrationStatus {
             Self::SlackIntegrationStatusActive => write!(f, "SLACK_INTEGRATION_STATUS_ACTIVE"),
             Self::SlackIntegrationStatusPaused => write!(f, "SLACK_INTEGRATION_STATUS_PAUSED"),
             Self::SlackIntegrationStatusDisconnected => write!(f, "SLACK_INTEGRATION_STATUS_DISCONNECTED"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

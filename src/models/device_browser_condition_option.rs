@@ -85,6 +85,9 @@ pub enum Value {
     DeviceBrowserConditionValueGoogleApp,
     #[serde(rename = "DEVICE_BROWSER_CONDITION_VALUE_OTHER_IN_APP_BROWSER")]
     DeviceBrowserConditionValueOtherInAppBrowser,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for Value {

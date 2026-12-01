@@ -22,6 +22,9 @@ pub enum SocialLinksDisplayStyle {
     #[serde(rename = "SOCIAL_LINKS_DISPLAY_STYLE_COMPACT")]
     SocialLinksDisplayStyleCompact,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for SocialLinksDisplayStyle {
@@ -30,6 +33,7 @@ impl std::fmt::Display for SocialLinksDisplayStyle {
             Self::SocialLinksDisplayStyleUnspecified => write!(f, "SOCIAL_LINKS_DISPLAY_STYLE_UNSPECIFIED"),
             Self::SocialLinksDisplayStyleDetailed => write!(f, "SOCIAL_LINKS_DISPLAY_STYLE_DETAILED"),
             Self::SocialLinksDisplayStyleCompact => write!(f, "SOCIAL_LINKS_DISPLAY_STYLE_COMPACT"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

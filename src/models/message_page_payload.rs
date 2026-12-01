@@ -46,6 +46,9 @@ pub enum NavigationType {
     MessagePageNavigationTypeButton,
     #[serde(rename = "MESSAGE_PAGE_NAVIGATION_TYPE_TIMER")]
     MessagePageNavigationTypeTimer,
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl Default for NavigationType {

@@ -29,6 +29,9 @@ pub enum CornersSquareType {
     #[serde(rename = "CORNERS_SQUARE_TYPE_LEAF")]
     CornersSquareTypeLeaf,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for CornersSquareType {
@@ -41,6 +44,7 @@ impl std::fmt::Display for CornersSquareType {
             Self::CornersSquareTypeHexagon => write!(f, "CORNERS_SQUARE_TYPE_HEXAGON"),
             Self::CornersSquareTypeOctagon => write!(f, "CORNERS_SQUARE_TYPE_OCTAGON"),
             Self::CornersSquareTypeLeaf => write!(f, "CORNERS_SQUARE_TYPE_LEAF"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

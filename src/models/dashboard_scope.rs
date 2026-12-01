@@ -22,6 +22,9 @@ pub enum DashboardScope {
     #[serde(rename = "DASHBOARD_SCOPE_LINK")]
     DashboardScopeLink,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for DashboardScope {
@@ -30,6 +33,7 @@ impl std::fmt::Display for DashboardScope {
             Self::DashboardScopeUnspecified => write!(f, "DASHBOARD_SCOPE_UNSPECIFIED"),
             Self::DashboardScopeWorkspace => write!(f, "DASHBOARD_SCOPE_WORKSPACE"),
             Self::DashboardScopeLink => write!(f, "DASHBOARD_SCOPE_LINK"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

@@ -22,6 +22,9 @@ pub enum ValidationInstructionsCustomDomainResponseValidationType {
     #[serde(rename = "TYPE_CNAME")]
     TypeCname,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for ValidationInstructionsCustomDomainResponseValidationType {
@@ -30,6 +33,7 @@ impl std::fmt::Display for ValidationInstructionsCustomDomainResponseValidationT
             Self::TypeUnspecified => write!(f, "TYPE_UNSPECIFIED"),
             Self::TypeTxt => write!(f, "TYPE_TXT"),
             Self::TypeCname => write!(f, "TYPE_CNAME"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

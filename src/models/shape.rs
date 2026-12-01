@@ -22,6 +22,9 @@ pub enum Shape {
     #[serde(rename = "SHAPE_CIRCLE")]
     ShapeCircle,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for Shape {
@@ -30,6 +33,7 @@ impl std::fmt::Display for Shape {
             Self::ShapeUnspecified => write!(f, "SHAPE_UNSPECIFIED"),
             Self::ShapeSquare => write!(f, "SHAPE_SQUARE"),
             Self::ShapeCircle => write!(f, "SHAPE_CIRCLE"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

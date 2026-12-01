@@ -24,6 +24,9 @@ pub enum ValidationPurpose {
     #[serde(rename = "PURPOSE_DCV_DELEGATION")]
     PurposeDcvDelegation,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for ValidationPurpose {
@@ -33,6 +36,7 @@ impl std::fmt::Display for ValidationPurpose {
             Self::PurposeOwnership => write!(f, "PURPOSE_OWNERSHIP"),
             Self::PurposeDomainVerification => write!(f, "PURPOSE_DOMAIN_VERIFICATION"),
             Self::PurposeDcvDelegation => write!(f, "PURPOSE_DCV_DELEGATION"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

@@ -20,6 +20,9 @@ pub enum LinkView {
     #[serde(rename = "LINK_VIEW_DIRECTORY")]
     LinkViewDirectory,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for LinkView {
@@ -27,6 +30,7 @@ impl std::fmt::Display for LinkView {
         match self {
             Self::LinkViewUnspecified => write!(f, "LINK_VIEW_UNSPECIFIED"),
             Self::LinkViewDirectory => write!(f, "LINK_VIEW_DIRECTORY"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

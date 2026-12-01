@@ -26,6 +26,9 @@ pub enum QrcodeRenderFormat {
     #[serde(rename = "QRCODE_RENDER_FORMAT_WEBP")]
     QrcodeRenderFormatWebp,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for QrcodeRenderFormat {
@@ -36,6 +39,7 @@ impl std::fmt::Display for QrcodeRenderFormat {
             Self::QrcodeRenderFormatSvg => write!(f, "QRCODE_RENDER_FORMAT_SVG"),
             Self::QrcodeRenderFormatJpeg => write!(f, "QRCODE_RENDER_FORMAT_JPEG"),
             Self::QrcodeRenderFormatWebp => write!(f, "QRCODE_RENDER_FORMAT_WEBP"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

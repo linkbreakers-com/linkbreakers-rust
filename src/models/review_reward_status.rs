@@ -24,6 +24,9 @@ pub enum ReviewRewardStatus {
     #[serde(rename = "REVIEW_REWARD_STATUS_DISREGARDED")]
     ReviewRewardStatusDisregarded,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for ReviewRewardStatus {
@@ -33,6 +36,7 @@ impl std::fmt::Display for ReviewRewardStatus {
             Self::ReviewRewardStatusPending => write!(f, "REVIEW_REWARD_STATUS_PENDING"),
             Self::ReviewRewardStatusApproved => write!(f, "REVIEW_REWARD_STATUS_APPROVED"),
             Self::ReviewRewardStatusDisregarded => write!(f, "REVIEW_REWARD_STATUS_DISREGARDED"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

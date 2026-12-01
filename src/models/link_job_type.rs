@@ -20,6 +20,9 @@ pub enum LinkJobType {
     #[serde(rename = "LINK_JOB_TYPE_BULK_CREATE")]
     LinkJobTypeBulkCreate,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for LinkJobType {
@@ -27,6 +30,7 @@ impl std::fmt::Display for LinkJobType {
         match self {
             Self::LinkJobTypeUnspecified => write!(f, "LINK_JOB_TYPE_UNSPECIFIED"),
             Self::LinkJobTypeBulkCreate => write!(f, "LINK_JOB_TYPE_BULK_CREATE"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

@@ -64,6 +64,9 @@ pub enum DnsProvider {
     #[serde(rename = "DNS_PROVIDER_NAMESILO")]
     DnsProviderNamesilo,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for DnsProvider {
@@ -93,6 +96,7 @@ impl std::fmt::Display for DnsProvider {
             Self::DnsProviderAzureDns => write!(f, "DNS_PROVIDER_AZURE_DNS"),
             Self::DnsProviderDynadot => write!(f, "DNS_PROVIDER_DYNADOT"),
             Self::DnsProviderNamesilo => write!(f, "DNS_PROVIDER_NAMESILO"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

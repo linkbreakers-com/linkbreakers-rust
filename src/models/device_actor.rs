@@ -28,6 +28,9 @@ pub enum DeviceActor {
     #[serde(rename = "DEVICE_ACTOR_AUTOMATED")]
     DeviceActorAutomated,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for DeviceActor {
@@ -39,6 +42,7 @@ impl std::fmt::Display for DeviceActor {
             Self::DeviceActorAgent => write!(f, "DEVICE_ACTOR_AGENT"),
             Self::DeviceActorUnknown => write!(f, "DEVICE_ACTOR_UNKNOWN"),
             Self::DeviceActorAutomated => write!(f, "DEVICE_ACTOR_AUTOMATED"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

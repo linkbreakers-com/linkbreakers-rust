@@ -22,6 +22,9 @@ pub enum MediaStatus {
     #[serde(rename = "STATUS_READY")]
     StatusReady,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for MediaStatus {
@@ -30,6 +33,7 @@ impl std::fmt::Display for MediaStatus {
             Self::StatusUnspecified => write!(f, "STATUS_UNSPECIFIED"),
             Self::StatusPending => write!(f, "STATUS_PENDING"),
             Self::StatusReady => write!(f, "STATUS_READY"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

@@ -32,6 +32,9 @@ pub enum HttpMethod {
     #[serde(rename = "HTTP_METHOD_HEAD")]
     HttpMethodHead,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for HttpMethod {
@@ -45,6 +48,7 @@ impl std::fmt::Display for HttpMethod {
             Self::HttpMethodPatch => write!(f, "HTTP_METHOD_PATCH"),
             Self::HttpMethodOptions => write!(f, "HTTP_METHOD_OPTIONS"),
             Self::HttpMethodHead => write!(f, "HTTP_METHOD_HEAD"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

@@ -26,6 +26,9 @@ pub enum PageThemeElementJob {
     #[serde(rename = "PAGE_THEME_ELEMENT_JOB_QUIET")]
     PageThemeElementJobQuiet,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for PageThemeElementJob {
@@ -36,6 +39,7 @@ impl std::fmt::Display for PageThemeElementJob {
             Self::PageThemeElementJobSelected => write!(f, "PAGE_THEME_ELEMENT_JOB_SELECTED"),
             Self::PageThemeElementJobAction => write!(f, "PAGE_THEME_ELEMENT_JOB_ACTION"),
             Self::PageThemeElementJobQuiet => write!(f, "PAGE_THEME_ELEMENT_JOB_QUIET"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

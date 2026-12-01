@@ -28,6 +28,9 @@ pub enum DeviceActorConditionValue {
     #[serde(rename = "DEVICE_ACTOR_CONDITION_VALUE_AUTOMATED")]
     DeviceActorConditionValueAutomated,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for DeviceActorConditionValue {
@@ -39,6 +42,7 @@ impl std::fmt::Display for DeviceActorConditionValue {
             Self::DeviceActorConditionValueAgent => write!(f, "DEVICE_ACTOR_CONDITION_VALUE_AGENT"),
             Self::DeviceActorConditionValueUnknown => write!(f, "DEVICE_ACTOR_CONDITION_VALUE_UNKNOWN"),
             Self::DeviceActorConditionValueAutomated => write!(f, "DEVICE_ACTOR_CONDITION_VALUE_AUTOMATED"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }

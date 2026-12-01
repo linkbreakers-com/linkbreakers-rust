@@ -22,6 +22,9 @@ pub enum QrcodeTemplateScope {
     #[serde(rename = "QRCODE_TEMPLATE_SCOPE_AVAILABLE")]
     QrcodeTemplateScopeAvailable,
 
+    /// A value this version of the SDK does not know: the API added it after this release.
+    #[serde(rename = "UNKNOWN", other)]
+    Unknown,
 }
 
 impl std::fmt::Display for QrcodeTemplateScope {
@@ -30,6 +33,7 @@ impl std::fmt::Display for QrcodeTemplateScope {
             Self::QrcodeTemplateScopeUnspecified => write!(f, "QRCODE_TEMPLATE_SCOPE_UNSPECIFIED"),
             Self::QrcodeTemplateScopeWorkspace => write!(f, "QRCODE_TEMPLATE_SCOPE_WORKSPACE"),
             Self::QrcodeTemplateScopeAvailable => write!(f, "QRCODE_TEMPLATE_SCOPE_AVAILABLE"),
+            Self::Unknown => write!(f, "UNKNOWN"),
         }
     }
 }
