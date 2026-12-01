@@ -22,10 +22,31 @@ impl <T> fmt::Display for Error<T> {
             Error::Reqwest(e) => ("reqwest", e.to_string()),
             Error::Serde(e) => ("serde", e.to_string()),
             Error::Io(e) => ("IO", e.to_string()),
-            Error::ResponseError(e) => ("response", format!("status code {}", e.status)),
+            Error::ResponseError(e) => ("response", match response_message(&e.content) {
+                Some(message) => format!("status code {}: {}", e.status, message),
+                None => format!("status code {}", e.status),
+            }),
         };
         write!(f, "error in {}: {}", module, e)
     }
+}
+
+/// The API's `message` when the body is JSON with one, else the body, cut to a readable length.
+fn response_message(content: &str) -> Option<String> {
+    const MAX_CHARS: usize = 300;
+    let message = serde_json::from_str::<serde_json::Value>(content)
+        .ok()
+        .and_then(|body| body.get("message").and_then(|m| m.as_str()).map(str::to_owned))
+        .filter(|m| !m.trim().is_empty())
+        .unwrap_or_else(|| content.to_owned());
+    let message = message.trim();
+    if message.is_empty() {
+        return None;
+    }
+    if message.chars().count() <= MAX_CHARS {
+        return Some(message.to_owned());
+    }
+    Some(format!("{}...", message.chars().take(MAX_CHARS).collect::<String>()))
 }
 
 impl <T: fmt::Debug> error::Error for Error<T> {
