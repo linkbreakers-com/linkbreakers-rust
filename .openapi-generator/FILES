@@ -528,6 +528,11 @@ src/models/review_reward_status.rs
 src/models/role.rs
 src/models/shape.rs
 src/models/shared_location.rs
+src/models/shorten_text_request.rs
+src/models/shorten_text_response.rs
+src/models/shorten_text_skip_reason.rs
+src/models/shorten_text_skipped_url.rs
+src/models/shortened_text_link.rs
 src/models/slack_channel.rs
 src/models/slack_integration.rs
 src/models/slack_integration_status.rs
