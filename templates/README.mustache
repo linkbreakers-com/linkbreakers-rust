@@ -16,6 +16,20 @@ tokio = { version = "1", features = ["full"] }
 
 - Rust 1.70 or higher
 
+## Get an API token
+
+No account? One command creates a workspace and its API token, with nothing to install:
+
+```bash
+npx -y linkbreakers-cli signup --email you@example.com
+```
+
+The email receives a link and a 6-digit code to claim the workspace; an unclaimed workspace is deleted with everything in it 24 hours after signup. The CLI saves the token in its config file: `npx -y linkbreakers-cli auth status` prints that file's path (`config_path`), and its `token` field is the token this SDK takes.
+
+Have an account? Create a token at https://app.linkbreakers.com/workspace/dashboard/api-tokens.
+
+The free plan includes 5 links a month. Each link has a QR code: a scan adds `lbsrc=qrcode` to the destination and a direct click does not, so your own analytics can tell scans from clicks.
+
 ## Usage
 
 ### Async Example
